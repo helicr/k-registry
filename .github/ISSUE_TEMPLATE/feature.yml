@@ -1,0 +1,19 @@
+name: "Mejora / Feature"
+description: "ES: Propón una mejora. EN: Propose an improvement."
+labels: ["type:feature", "status:triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Problema / Problem"
+    validations: { required: true }
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "Propuesta / Proposal"
+    validations: { required: true }
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Área / Area"
+      options: [k-agent, k-work, k-ade, k-cli, k-dashboard, k-monitoring, k-lens, k-sentinel-cloud, k-sentinel-data, mcp, env, infra, brand]

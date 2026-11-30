@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Seguridad / Security"
+    url: "https://github.com/helicr/k-repository/blob/main/SECURITY.md"
+    about: "ES: No publiques vulnerabilidades. EN: Do not post vulnerabilities publicly."

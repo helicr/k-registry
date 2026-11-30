@@ -1,0 +1,24 @@
+name: "Error / Bug"
+description: "ES: Algo no funciona. EN: Something is broken."
+labels: ["type:bug", "status:triage"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: "Qué pasa / What happens"
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Pasos / Steps to reproduce"
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Qué esperabas / Expected"
+  - type: textarea
+    id: diag
+    attributes:
+      label: "Diagnóstico / Diagnostic"
+      description: "ES: Pega la salida de `k env diag` (no contiene secretos). EN: Paste `k env diag` output (secret-free)."
+      render: json

@@ -1,0 +1,52 @@
+# ES: CI común de Kordada: secretos (gitleaks), lint (ruff) y tests (pytest) con uv.
+# EN: Common Kordada CI: secrets (gitleaks), lint (ruff) and tests (pytest) with uv.
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      # ES: el repo va en ./repo para que las rutas ../kordada-gear-sdk funcionen.
+      # EN: repo goes in ./repo so ../kordada-gear-sdk paths resolve.
+      - uses: actions/checkout@v4
+        with: { path: repo }
+      - name: has-python
+        id: py
+        run: test -f repo/pyproject.toml && echo "yes=true" >> "$GITHUB_OUTPUT" || echo "yes=false" >> "$GITHUB_OUTPUT"
+      - name: needs-sdk
+        id: sdk
+        if: steps.py.outputs.yes == 'true'
+        run: grep -q "../kordada-gear-sdk" repo/pyproject.toml && echo "yes=true" >> "$GITHUB_OUTPUT" || echo "yes=false" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.sdk.outputs.yes == 'true'
+        with:
+          repository: ${{ github.repository_owner }}/kordada-gear-sdk
+          path: kordada-gear-sdk
+          # ES: token de solo lectura para repos privados / EN: read-only token for private repos
+          token: ${{ secrets.KORDADA_READ_TOKEN || github.token }}
+      - uses: astral-sh/setup-uv@v5
+        if: steps.py.outputs.yes == 'true'
+        with: { python-version: "3.12", enable-cache: true }
+      - name: lint
+        if: steps.py.outputs.yes == 'true'
+        working-directory: repo
+        run: uvx ruff check . && uvx ruff format --check .
+      - name: test
+        if: steps.py.outputs.yes == 'true'
+        working-directory: repo
+        run: |
+          uv sync --all-packages --all-extras
+          uv run pytest
