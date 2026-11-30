@@ -5,7 +5,7 @@
     <img src=".github/assets/kordada-icon-light.svg" width="72" alt="Kordada">
   </picture>
 </p>
-<h1 align="center">k-repository</h1>
+<h1 align="center">k-registry</h1>
 <p align="center"><b>Kordada Studio</b><br>
 ES: Integramos la IA en tu empresa, y avanzamos juntos.<br>
 EN: We integrate AI into your company, and climb together.</p>
