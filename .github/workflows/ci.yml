@@ -37,7 +37,7 @@ jobs:
           path: kordada-gear-sdk
           # ES: token de solo lectura para repos privados / EN: read-only token for private repos
           token: ${{ secrets.KORDADA_READ_TOKEN || github.token }}
-      - uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@v7
         if: steps.py.outputs.yes == 'true'
         with: { python-version: "3.12", enable-cache: true }
       - name: lint
