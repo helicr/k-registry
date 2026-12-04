@@ -10,7 +10,7 @@ jobs:
   secrets:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { fetch-depth: 0 }
       - uses: gitleaks/gitleaks-action@v2
         env:
@@ -21,7 +21,7 @@ jobs:
     steps:
       # ES: el repo va en ./repo para que las rutas ../kordada-gear-sdk funcionen.
       # EN: repo goes in ./repo so ../kordada-gear-sdk paths resolve.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { path: repo }
       - name: has-python
         id: py
@@ -30,7 +30,7 @@ jobs:
         id: sdk
         if: steps.py.outputs.yes == 'true'
         run: grep -q "../kordada-gear-sdk" repo/pyproject.toml && echo "yes=true" >> "$GITHUB_OUTPUT" || echo "yes=false" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.sdk.outputs.yes == 'true'
         with:
           repository: ${{ github.repository_owner }}/kordada-gear-sdk
